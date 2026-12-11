@@ -78,7 +78,7 @@ function logMeal(name, kcal, servings, dateK, mealId){
 /* Filters combine: picking several meal types shows any of them (Pasta + Noodles),
    and qualities narrow the result (Meatless + Slow cooker = meatless slow-cooker meals). */
 const rt = r => (S.ratings || {})[r.id] || 0;
-const QUALITY = { top: r => rt(r) >= 4, prep: r => !!r.prep, veg: r => !!r.veg, heart: r => !!r.heart, tim: r => r.by === "Tim Laielli", light: r => r.kcal < 520 };
+const QUALITY = { top: r => rt(r) >= 4, prep: r => !!r.prep, veg: r => !!r.veg, heart: r => !!r.heart, zero: r => !!r.zeroChol, tim: r => r.by === "Tim Laielli", light: r => r.kcal < 520 };
 let mealFilter = new Set();
 function matchRecipes(set, q){
   const types = [...set].filter(k => !QUALITY[k]), quals = [...set].filter(k => QUALITY[k]);
@@ -129,7 +129,7 @@ function renderMeals(){
             <div class="kcal"><b>${fmt(r.kcal)}</b><small>cal</small></div>
           </div>
           <div class="meta">
-${rt(r) ? `<span class="stars" aria-label="Rated ${rt(r)} of 5">★ ${rt(r)}</span>` : ""}<span>${r.time || r.mins + " min"}</span><span>Serves ${r.serves}</span>${heat(r.heat)}${r.heart ? `<span class="veg">Heart healthy</span>` : ""}${r.veg ? `<span class="veg">Meatless</span>` : ""}${r.prep ? `<span>Preps ahead</span>` : ""}${r.by ? `<span>${esc(r.by)}</span>` : ""}${S.onList[r.id] ? `<span class="on">On list</span>` : ""}
+${rt(r) ? `<span class="stars" aria-label="Rated ${rt(r)} of 5">★ ${rt(r)}</span>` : ""}<span>${r.time || r.mins + " min"}</span><span>Serves ${r.serves}</span>${heat(r.heat)}${r.zeroChol ? `<span class="veg">0 cholesterol</span>` : r.heart ? `<span class="veg">Heart healthy</span>` : ""}${r.veg ? `<span class="veg">Meatless</span>` : ""}${r.prep ? `<span>Preps ahead</span>` : ""}${r.by ? `<span>${esc(r.by)}</span>` : ""}${S.onList[r.id] ? `<span class="on">On list</span>` : ""}
           </div>
           <p class="blurb">${esc(r.blurb)}</p>
           <div class="actions">
